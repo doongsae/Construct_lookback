@@ -65,7 +65,10 @@ class InterventionByDetection():
                                            model_name=model_name, dataset_size=dataset_size,
                                            dataset_name=dataset_name,
                                            threshold_of_data=threshold_of_data,concat_answer=False)
-        self.all_mlp_vector_with_hall, self.all_attention_vector_with_all, self.all_mlp_vector_without_hall, self.all_attention_vector_without_hall, self.heads_vectors_with, self.heads_vectors_without, self.all_residual_with, self.all_residual_without = MLPCheck.load_all_data()
+        (self.all_mlp_vector_with_hall, self.all_attention_vector_with_all, self.all_mlp_vector_without_hall,
+         self.all_attention_vector_without_hall, self.heads_vectors_with, self.heads_vectors_without,
+         self.all_residual_with, self.all_residual_without, self.all_last_layer_repr_with,
+         self.all_last_layer_repr_without, self.all_lookback_ratio_with, self.all_lookback_ratio_without) = MLPCheck.load_all_data()
         print(f"load data time {time.time() - start_time}")
         print(f"{type(self.all_attention_vector_without_hall)=}")
         print(
@@ -210,7 +213,12 @@ class InterventionByDetection():
                                                                                   "concat_answerTrue")
             print(f"{MLPCheck.path_to_save_results=}")
             assert "concat_answerTrue" in MLPCheck.path_to_save_results
-            self.all_mlp_vector_with_hall_concatenate_answer, self.all_attention_vector_with_all_concatenate_answer, self.all_mlp_vector_without_hall_concatenate_answer, self.all_attention_vector_without_hall_concatenate_answer, self.heads_vectors_with_concatenate_answer, self.heads_vectors_without_concatenate_answer, self.all_residual_with_concatenate_answer, self.all_residual_without_concatenate_answer = MLPCheck.load_all_data()
+            (self.all_mlp_vector_with_hall_concatenate_answer, self.all_attention_vector_with_all_concatenate_answer,
+             self.all_mlp_vector_without_hall_concatenate_answer, self.all_attention_vector_without_hall_concatenate_answer,
+             self.heads_vectors_with_concatenate_answer, self.heads_vectors_without_concatenate_answer,
+             self.all_residual_with_concatenate_answer, self.all_residual_without_concatenate_answer,
+             self.all_last_layer_repr_with_concatenate_answer, self.all_last_layer_repr_without_concatenate_answer,
+             self.all_lookback_ratio_with_concatenate_answer, self.all_lookback_ratio_without_concatenate_answer) = MLPCheck.load_all_data()
             self.intervention_dict_concatenate_answer = self.get_intervention_for_all_data_types(
                 self.all_mlp_vector_with_hall_concatenate_answer, self.all_mlp_vector_without_hall_concatenate_answer,
                 self.all_attention_vector_with_all_concatenate_answer,

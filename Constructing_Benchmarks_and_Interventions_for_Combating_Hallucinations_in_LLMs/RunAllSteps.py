@@ -64,7 +64,7 @@ def run_initial_test_on_dataset(threshold, model_name="GOAT-AI/GOAT-7B-Community
                         f"{initial_dataset_path}Hallucinate{dataset_name[0].upper() + dataset_name[1:]}WithThreshold{threshold}_{model_name.replace('/', '_')}{ending}",
                            model_name=model_name, dataset_size=dataset_size, dataset_name=dataset_name,
                            threshold_of_data=threshold, concat_answer=concat_answer)
-    all_mlp_vector_with_hall, all_attention_vector_with_all, all_mlp_vector_without_hall, all_attention_vector_without_hall, heads_vectors_with, heads_vectors_without, all_residual_with, all_residual_without = MLPCheck.generate_data()
+    all_mlp_vector_with_hall, all_attention_vector_with_all, all_mlp_vector_without_hall, all_attention_vector_without_hall, heads_vectors_with, heads_vectors_without, all_residual_with, all_residual_without, all_last_layer_repr_with, all_last_layer_repr_without = MLPCheck.generate_data()
     import random
     random.seed(42)
     path_general = f"{initial_dataset_path}General{dataset_name[0].upper() + dataset_name[1:]}WithThreshold{threshold}_{model_name.replace('/', '_')}{ending}"

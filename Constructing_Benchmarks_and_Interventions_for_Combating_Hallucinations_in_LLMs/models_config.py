@@ -24,5 +24,9 @@ class get_model_config:
 
 
     def model_config(self,model_name,model):
-        if model_name=="huggyllama/llama-7b" or model_name=="lmsys/vicuna-7b-v1.3" or "llama" in model_name or "GOAT" in model_name or "mistral" in model_name:
+        model_name_lower = model_name.lower()
+        # Qwen models share similar architecture with LLaMA (self_attn, mlp, o_proj)
+        if (model_name=="huggyllama/llama-7b" or model_name=="lmsys/vicuna-7b-v1.3" 
+            or "llama" in model_name_lower or "GOAT" in model_name or "mistral" in model_name_lower
+            or "qwen" in model_name_lower):
             return self.create_llama_config(model)
